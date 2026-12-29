@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theory Lab | Learn every subject</title>
+<style>
+:root{--bg:#eef3f8;--card:#fff;--ink:#14263d;--line:#c9d6e4;--a:#0b7a63;--ex:#e2f2ee;--bad:#b3362c;--top:#14263d}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1b2b;--card:#17273b;--ink:#e8f0f8;--line:#2c425c;--a:#4fd1b0;--ex:#123a39;--bad:#ff8f84;--top:#0a1320}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+.wrap{max-width:1040px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:2;background:var(--top);color:#fff}
+header .wrap{padding-top:10px;padding-bottom:10px}
+nav{display:flex;gap:16px;overflow-x:auto;white-space:nowrap}
+a{color:#fff;text-decoration:none}
+.hero{background:var(--top);color:#fff;padding:48px 0}
+h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.15;margin:0 0 12px}
+input{width:100%;max-width:460px;font:inherit;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+progress{width:100%;accent-color:var(--a)}
+h2{margin:40px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px;align-items:start}
+details{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--a);border-radius:10px;padding:0 16px}
+summary{padding:16px 0;font-weight:700;cursor:pointer}
+.ex{background:var(--ex);border-radius:8px;padding:10px 12px}
+.opts{display:grid;gap:6px;margin-bottom:16px}
+button{font:inherit;text-align:left;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;cursor:pointer}
+.ok{border:2px solid var(--a)}.no{border:2px solid var(--bad)}
+footer{margin-top:56px;background:var(--top);color:#fff;padding:28px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <strong><a href="#home">Theory Lab</a></strong>
+  <nav><a href="#Science">Science</a><a href="#Computer">Computer</a><a href="#Math">Math</a><a href="#English">English</a><a href="#Hindi">Hindi</a><a href="#SST">S.St</a><a href="#GK">GK</a><a href="#Other">Other</a><a href="#about">About</a></nav>
+</div></header>
+
+<section class="hero" id="home"><div class="wrap">
+  <h1>Big ideas, explained with examples</h1>
+  <p>Explore theories and topics across eight subjects. Read, see an example, then test yourself.</p>
+  <input id="search" type="search" placeholder="Search topics" aria-label="Search topics">
+</div></section>
+
+<main class="wrap">
+  <p id="count"></p>
+  <progress id="bar" value="0"></progress>
+  <div id="list"></div>
+  <p id="none" hidden>No topic matches. Try another word.</p>
+  <section id="about">
+    <h2>About</h2>
+    <p>Theory Lab is a free study website. Open a card, read the idea and answer its question. Your progress is saved in this browser.</p>
+  </section>
+</main>
+
+<footer><div class="wrap">Theory Lab. Keep learning. <a href="#home">Back to top</a></div></footer>
+
+<script>
+// [title, explanation, example, question, options, index of right answer]
+const D={
+Science:[
+["Newton’s second law","Force equals mass times acceleration (F = ma).","Pushing a 10 kg cart to accelerate at 2 m/s² takes 20 N.","What force gives 5 kg an acceleration of 3 m/s²?",["8 N","15 N","1.7 N"],1],
+["Cell theory","All living things are made of cells, and cells come from existing cells.","A cut heals because nearby cells divide.","Where do new cells come from?",["Existing cells","Sunlight","Water alone"],0],
+["Theory of evolution","Inherited traits that help survival and reproduction become more common over generations.","Bacteria that survive an antibiotic reproduce, so resistance spreads.","What does natural selection act on?",["Wishes of an animal","Differences in traits","The age of rocks"],1],
+["Conservation of energy","In an isolated system, energy only changes form. It is not created or destroyed.","A falling ball turns potential energy into kinetic energy.","A falling ball’s potential energy mostly becomes…",["Kinetic energy","Nothing","Mass"],0],
+["Atomic theory","Matter is made of atoms. The number of protons defines the element.","Every carbon atom has 6 protons.","What defines an element?",["Number of protons","Colour","Temperature"],0],
+["Plate tectonics","Earth’s outer shell is made of slowly moving plates.","The Himalayas rose as the Indian plate pushed into the Eurasian plate.","What formed the Himalayas?",["Wind","Colliding plates","Tides"],1],
+["Universal gravitation","Masses attract each other: F = G·m₁·m₂ / r².","Doubling the distance makes the force one quarter as strong.","At 3 times the distance, the force is…",["1/3","1/9","3 times"],1],
+["Germ theory","Many diseases are caused by microorganisms.","Washing hands with soap removes germs.","What causes many infectious diseases?",["Microorganisms","Moonlight","Noise"],0]],
+Computer:[
+["Binary numbers","Computers use 0s and 1s. Each place is worth double the one to its right.","1011 = 8 + 0 + 2 + 1 = 11.","What is binary 110 in decimal?",["3","6","110"],1],
+["Binary search","It halves a sorted list at each step.","To find 70 in 10, 30, 50, 70, 90: check 50, then 70.","What must be true of the list?",["It is sorted","It is short","It has only even numbers"],0],
+["Big O notation","It describes how work grows as input grows.","Checking every item is O(n). Binary search is O(log n).","Which grows most slowly?",["O(n)","O(log n)","O(n²)"],1],
+["Halting problem","No program can decide for every program and input whether it will stop.","Some loops are obvious, but no checker can settle every case.","Can one program decide halting for all programs?",["Yes, with a fast computer","No","Only on weekends"],1],
+["Boolean logic","Programs combine true and false with AND, OR and NOT.","true AND false is false; true OR false is true.","What is NOT true?",["true","false","1"],1],
+["Turing machine","A model of computing with a tape, a head and rules.","A rule: if you read 0, write 1 and move right.","What stores data in a Turing machine?",["A tape","A screen","A mouse"],0],
+["Stacks and queues","A stack removes the newest item first. A queue removes the oldest.","Undo uses a stack; a printer line uses a queue.","Push A then B onto a stack. What pops first?",["A","B","Both"],1],
+["Recursion","A function calls itself on a smaller problem until a stopping case.","fact(4) = 4 × 3 × 2 × 1 = 24.","What is fact(3)?",["3","6","9"],1]],
+Math:[
+["Pythagorean theorem","In a right triangle, a² + b² = c², where c is the longest side.","Sides 3 and 4 give c = 5.","With sides 6 and 8, what is c?",["10","14","48"],0],
+["Probability","With equally likely outcomes, probability = wanted ÷ all.","Rolling an even number: 3 ÷ 6 = 1/2.","Chance of rolling a 5 on a fair die?",["1/5","1/6","5/6"],1],
+["Fundamental theorem of arithmetic","Every whole number above 1 is prime or a unique product of primes, ignoring order.","60 = 2 × 2 × 3 × 5.","Prime factorization of 18?",["2 × 9","2 × 3 × 3","3 × 6"],1],
+["Fundamental theorem of calculus","Differentiation and integration undo each other.","The integral of 2x from 0 to 3 is 9.","What is the integral of 2x from 0 to 4?",["8","16","4"],1],
+["Set theory","Union combines sets; intersection keeps shared items.","{1,2} ∪ {2,3} = {1,2,3}.","What is {4,5} ∩ {5,6}?",["{5}","{4,5,6}","{}"],0],
+["Infinitude of primes","Euclid showed there is no largest prime.","2 × 3 × 5 + 1 = 31, a new prime.","How many primes are there?",["100","Infinitely many","One million"],1],
+["Binomial theorem","It expands powers of a sum using Pascal’s triangle.","(a + b)² = a² + 2ab + b².","Middle coefficient of (a + b)⁴?",["4","6","8"],1],
+["Pigeonhole principle","More items than boxes means some box holds at least two.","Among 13 people, two share a birth month.","Socks come in 2 colours. How many guarantee a pair?",["2","3","4"],1]],
+English:[
+["Nouns","A noun names a person, place, thing or idea.","In “Ravi reads a book”, Ravi and book are nouns.","Which word is a noun?",["quickly","school","pretty"],1],
+["Tenses","Tense shows the time of an action: past, present or future.","I played. I play. I will play.","Which is past tense?",["She sings","She sang","She will sing"],1],
+["Synonyms and antonyms","Synonyms have similar meanings. Antonyms have opposite meanings.","Big and large are synonyms; big and small are antonyms.","What is the antonym of “hot”?",["warm","cold","boiling"],1]],
+Hindi:[
+["संज्ञा","किसी व्यक्ति, स्थान, वस्तु या भाव के नाम को संज्ञा कहते हैं।","राम, दिल्ली, किताब, खुशी","इनमें संज्ञा कौन-सा शब्द है?",["दिल्ली","सुंदर","धीरे"],0],
+["सर्वनाम","संज्ञा के स्थान पर आने वाले शब्द को सर्वनाम कहते हैं।","मोहन आया। वह खेल रहा है।","इनमें सर्वनाम कौन-सा है?",["फल","वह","मीठा"],1],
+["विलोम शब्द","उलटा अर्थ बताने वाले शब्द को विलोम कहते हैं।","दिन – रात","“सुख” का विलोम क्या है?",["आनंद","दुख","शांति"],1]],
+SST:[
+["Latitude and longitude","Imaginary lines used to locate places on Earth.","The Equator is 0° latitude.","What is the latitude of the Equator?",["0°","90°","180°"],0],
+["Democracy","People choose their government, directly or through representatives.","Citizens vote in elections.","Who chooses the government in a democracy?",["A king","The people","The army"],1],
+["Indian Constitution","It is the supreme law of India.","Republic Day marks the day it came into force.","When did it come into force?",["15 August 1947","26 January 1950","2 October 1950"],1]],
+GK:[
+["Continents","Earth is commonly divided into seven continents.","Africa and Europe are two of them.","Which is the largest continent?",["Africa","Asia","Europe"],1],
+["Oceans","Oceans cover most of Earth’s surface.","The Atlantic lies between the Americas and Africa.","Which ocean is the largest?",["Indian","Atlantic","Pacific"],2],
+["Solar system","Eight planets orbit the Sun.","Mercury is closest to the Sun.","Which is the largest planet?",["Earth","Jupiter","Mars"],1]],
+Other:[
+["Internet safety","Use strong passwords and never share them or OTPs.","A long, unique passphrase is hard to guess.","A stranger asks for your OTP. What do you do?",["Share it","Refuse","Post it online"],1],
+["Healthy habits","Sleep, balanced food and activity support health.","Playing outside keeps you active.","Which is a healthy habit?",["Skipping sleep","Washing hands","Never moving"],1],
+["Saving money","Set aside some money before spending the rest.","Saving ₹10 a day gives ₹300 in 30 days.","₹20 a day for 10 days is?",["₹200","₹30","₹2000"],0]]
+};
+
+const $=id=>document.getElementById(id);
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+let done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem('done')||'[]'))}catch(e){}
+function progress(){const n=Object.values(D).flat().length;$('bar').max=n;$('bar').value=done.size;$('count').textContent=done.size+' of '+n+' questions answered correctly'}
+
+for(const [name,items] of Object.entries(D)){
+  const section=el('section'),grid=el('div','','grid');
+  section.id=name;
+  for(const [t,x,ex,q,options,right] of items){
+    const card=el('details'),box=el('div','','opts'),msg=el('div');
+    options.forEach((text,i)=>{
+      const b=el('button',text);
+      b.onclick=()=>{
+        box.querySelectorAll('button').forEach(n=>n.className='');
+        b.className=i===right?'ok':'no';
+        msg.textContent=i===right?'Correct!':'Not quite. Try again.';
+        if(i===right){done.add(t);try{localStorage.setItem('done',JSON.stringify([...done]))}catch(e){}progress()}
+      };
+      box.append(b);
+    });
+    box.append(msg);
+    card.append(el('summary',t),el('p',x),el('p','Example: '+ex,'ex'),el('p',q),box);
+    grid.append(card);
+  }
+  section.append(el('h2',name==='SST'?'S.St':name),grid);
+  $('list').append(section);
+}
+
+$('search').oninput=e=>{
+  const term=e.target.value.toLowerCase();
+  let found=0;
+  document.querySelectorAll('#list section').forEach(s=>{
+    let n=0;
+    s.querySelectorAll('details').forEach(d=>{d.hidden=!d.textContent.toLowerCase().includes(term);if(!d.hidden)n++});
+    s.hidden=!n;found+=n;
+  });
+  $('none').hidden=found>0;
+};
+progress();
+</script>
+</body>
+</html>
